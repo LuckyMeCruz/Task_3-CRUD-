@@ -1,0 +1,21 @@
+{% extends 'items/base.html' %}
+
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+<div class="glass-card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+    <h1 class="title" style="color: #ef4444 !important; --webkit-text-fill-color: initial;">Delete Item?</h1>
+    <p style="margin-bottom: 2rem; color: var(--text-muted);">
+        Are you sure you want to delete "<strong>{{ object.name }}</strong>"? <br>
+        This action cannot be undone.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div style="display: flex; justify-content: center; gap: 1rem;">
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <a href="{% url 'item-list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
